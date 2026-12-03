@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolvestory — Timeless Wedding Photography</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration matching Evolvestory Aesthetic -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3EDE4',
+            espresso: '#2C2621',
+            muted: '#6E655D',
+            taupe: '#E5DDD3',
+            sage: '#4F6354',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & subtle visual polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CBBF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8AC9E;
+    }
+
+    /* Editorial masonry layout for gallery */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Subtle fade-in animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.7s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-espresso selection:text-ivory">
+
+  <!-- =====================================================================
+       1. STICKY MINIMALIST HEADER
+       ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-taupe/70 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Title -->
+      <a href="#top" class="font-serif text-2xl sm:text-[28px] tracking-[0.22em] font-medium text-espresso uppercase">
+        EVOLVESTORY
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-muted">
+        <a href="#works" class="hover:text-espresso transition-colors py-2">Works</a>
+        <a href="#philosophy" class="hover:text-espresso transition-colors py-2">Philosophy</a>
+        <a href="#packages" class="hover:text-espresso transition-colors py-2">Packages</a>
+        <a href="#contact" class="hover:text-espresso transition-colors py-2">Contact</a>
+        <a href="/generatorLink" class="ml-2 px-4 py-2 rounded-full border border-espresso/25 text-espresso text-xs uppercase tracking-widest hover:bg-espresso hover:text-ivory transition-all duration-300">
+          Client Portal
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-taupe text-espresso hover:bg-cream transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-taupe px-6 pt-3 pb-6 space-y-3">
+      <a href="#works" class="mobile-nav-link block py-2.5 text-base text-espresso border-b border-taupe/50">Works</a>
+      <a href="#philosophy" class="mobile-nav-link block py-2.5 text-base text-espresso border-b border-taupe/50">Philosophy</a>
+      <a href="#packages" class="mobile-nav-link block py-2.5 text-base text-espresso border-b border-taupe/50">Packages</a>
+      <a href="#contact" class="mobile-nav-link block py-2.5 text-base text-espresso border-b border-taupe/50">Contact</a>
+      <div class="pt-2">
+        <a href="/generatorLink" class="inline-flex items-center justify-center w-full py-3 px-5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest">
+          Client Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         2. EDITORIAL HERO SECTION
+         ===================================================================== -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-20 sm:pt-16 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <p class="text-xs uppercase tracking-[0.25em] text-muted">
+            Timeless Wedding Photography — Banjarmasin &amp; Beyond
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.12] font-normal text-espresso">
+            Quiet glances, <span class="italic">honest light</span>, and the fleeting moments in between.
+          </h1>
+          <p class="text-muted text-sm sm:text-base leading-relaxed max-w-lg font-light">
+            Kami mengabadikan perayaan cinta dengan pendekatan editorial yang hangat, natural, dan terasa intim—sehingga setiap bingkai tetap hidup bahkan puluhan tahun mendatang.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#works" class="px-7 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.2em] hover:bg-espresso/90 transition-all shadow-sm">
+              View Selected Works
+            </a>
+            <a href="#contact" class="px-6 py-3.5 rounded-full border border-taupe text-espresso text-xs uppercase tracking-[0.2em] hover:border-espresso/40 hover:bg-cream/60 transition-all">
+              Inquire Date
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Atmospheric Hero Frame -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-taupe bg-cream shadow-sm aspect-[4/5] sm:aspect-[16/13] lg:aspect-[4/5]">
+            <img
+              id="hero-image"
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85"
+              alt="Evolvestory Wedding Editorial"
+              onerror="this.src='https://placehold.co/900x1100/F3EDE4/2C2621?text=Evolvestory+Hero'"
+              class="w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-105"
+            />
+            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto bg-ivory/90 backdrop-blur-md border border-taupe/80 px-4 py-2.5 rounded-xl">
+              <p class="font-serif italic text-base text-espresso">“Preserving emotions without forcing a pose.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE PORTFOLIO GALLERY ("SELECTED WORKS")
+         ===================================================================== -->
+    <section id="works" class="py-20 sm:py-28 border-t border-taupe/70 bg-cream/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-muted mb-2">Portfolio</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-espresso">Selected Works</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="filter-tabs" class="flex flex-wrap gap-2">
+            <button data-filter="All" class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-widest transition-all bg-espresso text-ivory border border-espresso">
+              All
+            </button>
+            <button data-filter="Akad" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest transition-all bg-ivory text-muted border border-taupe hover:border-espresso/40 hover:text-espresso">
+              Akad
+            </button>
+            <button data-filter="Reception" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest transition-all bg-ivory text-muted border border-taupe hover:border-espresso/40 hover:text-espresso">
+              Reception
+            </button>
+            <button data-filter="Bridal & Couple" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest transition-all bg-ivory text-muted border border-taupe hover:border-espresso/40 hover:text-espresso">
+              Bridal &amp; Couple
+            </button>
+          </div>
+        </div>
+
+        <!-- Masonry Gallery Grid (Populated via JS PORTFOLIO_PHOTOS array) -->
+        <div id="gallery-grid" class="masonry-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. PHILOSOPHY / ABOUT SECTION
+         ===================================================================== -->
+    <section id="philosophy" class="py-20 sm:py-28 border-t border-taupe/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Editorial Portrait -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="rounded-2xl overflow-hidden border border-taupe bg-cream aspect-[4/5]">
+              <img
+                src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85"
+                alt="Intimate Wedding Moment by Evolvestory"
+                onerror="this.src='https://placehold.co/800x1000/F3EDE4/2C2621?text=Evolvestory+Philosophy'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Narrative -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <p class="text-xs uppercase tracking-[0.25em] text-muted">Our Philosophy</p>
+            <h2 class="font-serif text-3xl sm:text-5xl leading-[1.15] font-normal text-espresso">
+              Sculpted light meets <span class="italic">unscripted</span> human emotion.
+            </h2>
+            <div class="space-y-4 text-muted text-sm sm:text-base leading-relaxed font-light">
+              <p>
+                Di <strong class="font-medium text-espresso">Evolvestory</strong>, kami percaya foto pernikahan terbaik tidak lahir dari arahan pose yang kaku. Kami membiarkan momen berjalan apa adanya—air mata haru orang tua saat ijab kabul, tawa lepas bersama sahabat, hingga tatapan tenang di sela keramaian resepsi.
+              </p>
+              <p>
+                Dengan memadukan kepekaan dokumenter dan tata cahaya bergaya editorial majalah, setiap galeri dikurasi secara personal dan dapat Anda pilih langsung melalui sistem seleksi digital kami yang cepat dan privat.
+              </p>
+            </div>
+
+            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-taupe">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-espresso">Editorial</p>
+                <p class="text-xs text-muted mt-1">Timeless Color &amp; Tone</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-espresso">Private</p>
+                <p class="text-xs text-muted mt-1">Online Selection Portal</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-espresso">Banjarmasin</p>
+                <p class="text-xs text-muted mt-1">&amp; Destination Ready</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CURATED PACKAGES SECTION ("COLLECTIONS")
+         ===================================================================== -->
+    <section id="packages" class="py-20 sm:py-28 border-t border-taupe/70 bg-cream/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.25em] text-muted">Investment</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-espresso">Wedding Collections</h2>
+          <p class="text-sm text-muted font-light">
+            Setiap paket dapat disesuaikan dengan susunan acara Anda. Pilih koleksi di bawah untuk mengecek ketersediaan tanggal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Package 1 -->
+          <div class="rounded-2xl bg-ivory border border-taupe p-7 sm:p-8 flex flex-col justify-between hover:border-espresso/40 transition-all">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-muted">Collection I</p>
+              <h3 class="font-serif text-3xl text-espresso mt-2">Akad / Intimate</h3>
+              <p class="text-xs text-muted mt-2 pb-6 border-b border-taupe">
+                Dirancang untuk prosesi sakral akad nikah, pemberkatan, atau perayaan intim.
+              </p>
+              <ul class="mt-6 space-y-3.5 text-sm text-espresso/90 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>Up to 4 Hours Coverage</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>1 Lead Photographer + 1 Assistant</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>80+ Curated High-Res Edited Photos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>Private Online Selection Gallery</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>All Original Files via Cloud Drive</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectPackageAndScroll('Akad / Intimate')"
+              class="mt-8 w-full py-3.5 px-5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] hover:bg-espresso hover:text-ivory transition-all"
+            >
+              Check Availability
+            </button>
+          </div>
+
+          <!-- Package 2 (Featured) -->
+          <div class="rounded-2xl bg-espresso text-ivory border border-espresso p-7 sm:p-8 flex flex-col justify-between shadow-md relative">
+            <div>
+              <div class="flex items-center justify-between">
+                <p class="text-xs uppercase tracking-[0.2em] text-ivory/70">Collection II</p>
+                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-ivory/15 text-ivory">Most Chosen</span>
+              </div>
+              <h3 class="font-serif text-3xl text-ivory mt-2">The Full Story</h3>
+              <p class="text-xs text-ivory/70 mt-2 pb-6 border-b border-ivory/15">
+                Liputan lengkap dari persiapan pagi, prosesi akad, hingga kemeriahan resepsi.
+              </p>
+              <ul class="mt-6 space-y-3.5 text-sm text-ivory/90 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-taupe mt-0.5">•</span>
+                  <span>Up to 8 Hours Full-Day Coverage</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-taupe mt-0.5">•</span>
+                  <span>2 Photographers + Lighting Director</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-taupe mt-0.5">•</span>
+                  <span>150+ Curated High-Res Edited Photos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-taupe mt-0.5">•</span>
+                  <span>Same-Day Sneak Peek (15 Photos)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-taupe mt-0.5">•</span>
+                  <span>Exclusive Linen Hardcover Photobook</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectPackageAndScroll('The Full Story')"
+              class="mt-8 w-full py-3.5 px-5 rounded-full bg-ivory text-espresso text-xs uppercase tracking-[0.18em] hover:bg-cream transition-all font-medium"
+            >
+              Check Availability
+            </button>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="rounded-2xl bg-ivory border border-taupe p-7 sm:p-8 flex flex-col justify-between hover:border-espresso/40 transition-all">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-muted">Collection III</p>
+              <h3 class="font-serif text-3xl text-espresso mt-2">Signature Editorial</h3>
+              <p class="text-xs text-muted mt-2 pb-6 border-b border-taupe">
+                Pengalaman dokumentasi menyeluruh termasuk sesi prewedding &amp; editorial portrait.
+              </p>
+              <ul class="mt-6 space-y-3.5 text-sm text-espresso/90 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>Prewedding Session + Full Wedding Day</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>Senior Team + Dedicated Lighting Setup</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>250+ Curated High-Res Edited Photos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>1 Vertical Wedding Reels Highlight</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sage mt-0.5">•</span>
+                  <span>Fine Art Editorial Album + Wooden Box</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectPackageAndScroll('Signature Editorial')"
+              class="mt-8 w-full py-3.5 px-5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-[0.18em] hover:bg-espresso hover:text-ivory transition-all"
+            >
+              Check Availability
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. DIRECT WHATSAPP INQUIRY SECTION
+         ===================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-taupe/70">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="rounded-3xl bg-cream/70 border border-taupe p-7 sm:p-12 shadow-sm">
+          <div class="text-center space-y-3 mb-9">
+            <p class="text-xs uppercase tracking-[0.25em] text-muted">Begin Your Story</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-espresso">Check Date &amp; Pricelist</h2>
+            <p class="text-sm text-muted font-light max-w-md mx-auto">
+              Isi detail singkat rencana acara Anda. Pesan akan otomatis terformat dan terhubung langsung ke WhatsApp resmi Evolvestory.
+            </p>
+          </div>
+
+          <form id="inquiry-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="couple-names" class="block text-xs uppercase tracking-wider text-muted mb-2">Nama Pasangan *</label>
+                <input
+                  type="text"
+                  id="couple-names"
+                  required
+                  placeholder="Cth: Hafizi & Adya"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-taupe text-sm text-espresso placeholder:text-muted/50 focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+              <div>
+                <label for="event-date" class="block text-xs uppercase tracking-wider text-muted mb-2">Tanggal Acara *</label>
+                <input
+                  type="date"
+                  id="event-date"
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-taupe text-sm text-espresso focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="event-venue" class="block text-xs uppercase tracking-wider text-muted mb-2">Venue / Kota *</label>
+                <input
+                  type="text"
+                  id="event-venue"
+                  required
+                  placeholder="Cth: Gedung Mahligai Pancasila, Banjarmasin"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-taupe text-sm text-espresso placeholder:text-muted/50 focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+              <div>
+                <label for="selected-package" class="block text-xs uppercase tracking-wider text-muted mb-2">Pilihan Paket</label>
+                <select
+                  id="selected-package"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-taupe text-sm text-espresso focus:outline-none focus:border-espresso transition-colors"
+                >
+                  <option value="Akad / Intimate">Akad / Intimate</option>
+                  <option value="The Full Story" selected>The Full Story</option>
+                  <option value="Signature Editorial">Signature Editorial</option>
+                  <option value="Custom / Tanya Pricelist Lengkap">Custom / Tanya Pricelist Lengkap</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Inline feedback message box (replaces alert()) -->
+            <div id="form-feedback" class="hidden rounded-xl px-4 py-3 text-xs bg-espresso/10 text-espresso border border-espresso/20"></div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-full bg-espresso text-ivory text-xs uppercase tracking-[0.22em] hover:bg-espresso/90 transition-all flex items-center justify-center gap-2.5 shadow-sm"
+              >
+                <span>Send Inquiry via WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MINIMALIST FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-taupe bg-ivory py-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-muted">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="font-serif text-lg tracking-[0.2em] text-espresso uppercase">EVOLVESTORY</p>
+        <p>Banjarmasin, South Kalimantan — Available Worldwide</p>
+      </div>
+
+      <div class="flex items-center gap-6 uppercase tracking-widest">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-espresso transition-colors">Instagram</a>
+        <a href="/generatorLink" class="hover:text-espresso transition-colors">Client Portal</a>
+        <a href="#top" class="hover:text-espresso transition-colors">Back to Top ↑</a>
+      </div>
+
+      <p class="text-[11px] text-muted/80">&copy; <span id="year"></span> Evolvestory. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULLSCREEN LIGHTBOX MODAL
+       ===================================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true">
+    <!-- Close Button -->
+    <button id="lightbox-close" aria-label="Close Lightbox" class="absolute top-5 right-5 sm:top-7 sm:right-8 p-3 rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Prev Button -->
+    <button id="lightbox-prev" aria-label="Previous Photo" class="absolute left-3 sm:left-8 p-3 rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Image & Caption Container -->
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[74vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-ivory/10"
+      />
+      <div class="mt-4 text-center">
+        <p id="lightbox-title" class="font-serif text-xl sm:text-2xl text-ivory"></p>
+        <p id="lightbox-category" class="text-[11px] uppercase tracking-[0.22em] text-ivory/60 mt-1"></p>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button id="lightbox-next" aria-label="Next Photo" class="absolute right-3 sm:right-8 p-3 rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT CONFIGURATION & INTERACTIVITY
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI UTAMA EVOLVESTORY (EDIT BAGIAN INI SAJA UNTUK GANTI FOTO & WA)
+     * =========================================================================
+     */
+    const VENDOR_CONFIG = {
+      // Ganti dengan nomor WhatsApp Business lo (awali dengan 62 tanpa tanda + atau 0)
+      whatsappNumber: '6281234567890',
+      brandName: 'Evolvestory',
+    };
+
+    /**
+     * DAFTAR FOTO PORTOFOLIO
+     * Cara ganti dengan foto asli lo:
+     * 1. Buat folder 'assets' di samping file index.html ini.
+     * 2. Export foto dari Lightroom (lebar max 1600px, JPG quality 80%) ke folder 'assets'.
+     * 3. Ganti nilai `src` di bawah menjadi './assets/nama-foto.jpg'.
+     * Kategori yang tersedia: 'Akad' | 'Reception' | 'Bridal & Couple'
+     */
+    const PORTFOLIO_PHOTOS = [
+      {
+        src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85',
+        title: 'Riyan & Dhila — Sacred Vows',
+        category: 'Akad',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85',
+        title: 'Hafizi & Adya — Evening Lights',
+        category: 'Reception',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85',
+        title: 'Stefany & Jansen — Quiet Morning',
+        category: 'Bridal & Couple',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=85',
+        title: 'Aulia & Reza — Blessing Hands',
+        category: 'Akad',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=85',
+        title: 'Nadia & Farhan — First Dance',
+        category: 'Reception',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1000&q=85',
+        title: 'Dinda & Arif — Golden Hour Portrait',
+        category: 'Bridal & Couple',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=85',
+        title: 'Tara & Bima — Floral Aisle',
+        category: 'Reception',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85',
+        title: 'Salsa & Ilham — Intimate Gaze',
+        category: 'Bridal & Couple',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=85',
+        title: 'Putri & Gilang — The Promise',
+        category: 'Akad',
+      },
+    ];
+
+    // State galeri & lightbox
+    let currentFilter = 'All';
+    let filteredPhotos = [...PORTFOLIO_PHOTOS];
+    let currentLightboxIndex = 0;
+
+    // Elemen DOM
+    const galleryGrid = document.getElementById('gallery-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCategory = document.getElementById('lightbox-category');
+
+    // Render Galeri Portofolio
+    function renderGallery(category) {
+      currentFilter = category;
+      filteredPhotos =
+        category === 'All'
+          ? [...PORTFOLIO_PHOTOS]
+          : PORTFOLIO_PHOTOS.filter((photo) => photo.category === category);
+
+      galleryGrid.innerHTML = '';
+
+      filteredPhotos.forEach((photo, index) => {
+        const item = document.createElement('div');
+        item.className = 'masonry-item group relative rounded-2xl overflow-hidden border border-taupe bg-ivory cursor-pointer shadow-sm';
+        item.innerHTML = `
+          <img
+            src="${photo.src}"
+            alt="${photo.title}"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/800x1000/F3EDE4/2C2621?text=Evolvestory+Portfolio'"
+            class="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-ivory/80">${photo.category}</span>
+            <p class="font-serif text-xl text-ivory mt-0.5">${photo.title}</p>
+          </div>
+        `;
+        item.addEventListener('click', () => openLightbox(index));
+        galleryGrid.appendChild(item);
+      });
+    }
+
+    // Filter Kategori
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedCategory = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-espresso', 'text-ivory', 'border-espresso');
+          b.classList.add('bg-ivory', 'text-muted', 'border-taupe');
+        });
+
+        btn.classList.remove('bg-ivory', 'text-muted', 'border-taupe');
+        btn.classList.add('bg-espresso', 'text-ivory', 'border-espresso');
+
+        renderGallery(selectedCategory);
+      });
+    });
+
+    // Lightbox Functions
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const photo = filteredPhotos[currentLightboxIndex];
+      if (!photo) return;
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.title;
+      lightboxTitle.textContent = photo.title;
+      lightboxCategory.textContent = `${photo.category} (${currentLightboxIndex + 1} / ${filteredPhotos.length})`;
+    }
+
+    function nextPhoto() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+      updateLightboxContent();
+    }
+
+    function prevPhoto() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      updateLightboxContent();
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-next').addEventListener('click', nextPhoto);
+    document.getElementById('lightbox-prev').addEventListener('click', prevPhoto);
+
+    // Tutup lightbox saat klik area gelap di luar foto
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Navigasi keyboard untuk Lightbox
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    // Pilih Paket Otomatis & Scroll ke Form WhatsApp
+    function selectPackageAndScroll(packageName) {
+      const packageSelect = document.getElementById('selected-package');
+      packageSelect.value = packageName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('couple-names').focus();
+      }, 600);
+    }
+
+    // Form Inquiry ke WhatsApp
+    document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const names = document.getElementById('couple-names').value.trim();
+      const dateRaw = document.getElementById('event-date').value;
+      const venue = document.getElementById('event-venue').value.trim();
+      const pkg = document.getElementById('selected-package').value;
+      const feedbackBox = document.getElementById('form-feedback');
+
+      if (!names || !dateRaw || !venue) {
+        feedbackBox.textContent = 'Mohon lengkapi nama pasangan, tanggal acara, dan venue terlebih dahulu.';
+        feedbackBox.classList.remove('hidden');
+        return;
+      }
+
+      feedbackBox.classList.add('hidden');
+
+      // Format tanggal menjadi lebih rapi (misal: 14 Desember 2026)
+      const formattedDate = new Date(dateRaw).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+
+      const message =
+        `Halo ${VENDOR_CONFIG.brandName}, kami ingin menanyakan ketersediaan tanggal & pricelist wedding:\n\n` +
+        `• Nama Pasangan: ${names}\n` +
+        `• Tanggal Acara: ${formattedDate}\n` +
+        `• Venue / Kota: ${venue}\n` +
+        `• Paket Diminati: ${pkg}\n\n` +
+        `Terima kasih!`;
+
+      const waUrl = `https://wa.me/${VENDOR_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Init saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderGallery('All');
+    });
+  </script>
+</body>
+</html>
